@@ -164,13 +164,42 @@
 }
 
 /* Tự hiển thị banner khi phát hiện màn hình điện thoại đang ở chiều dọc */
-@media screen and (max-width: 900px) and (orientation: portrait) {
-    .rotate-hint { display: flex; }
-}
+/* Khi ở màn hình điện thoại dọc -> Tự xoay ngang Bảng Tuần Hoàn */
+@media screen and (max-width: 768px) and (orientation: portrait) {
+    body {
+        padding: 10px 5px;
+    }
+    
+    header {
+        margin-bottom: 10px;
+    }
 
-/* Đảm bảo bảng không bị móp khi cuộn ngang */
-.periodic-table {
-    min-width: 1000px;
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .rotate-hint {
+        display: block;
+        background: rgba(59, 130, 246, 0.2);
+        border: 1px solid #3b82f6;
+        color: #93c5fd;
+        padding: 8px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    /* Xoay bảng 90 độ để vừa khung hình dọc */
+    .container {
+        transform: rotate(90deg);
+        transform-origin: top left;
+        width: 85vh;
+        height: 90vw;
+        position: absolute;
+        top: 220px;
+        left: calc(100vw - 20px);
+    }
 }
     </style>
 </head>
