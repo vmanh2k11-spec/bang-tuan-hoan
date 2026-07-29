@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bảng Tuần Hoàn Hóa Học </title>
+    <title>Bảng Tuần Hoàn Hóa Học</title>
     <style>
         :root {
             --bg-color: #0b0f19;
@@ -135,6 +135,43 @@
 
         .info-item span { color: #64748b; font-size: 0.8rem; display: block; margin-bottom: 2px;}
         .info-item strong { font-size: 1rem; color: #f8fafc; }
+        /* Banner nhắc xoay màn hình khi để điện thoại dọc */
+.rotate-hint {
+    display: none;
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.rotate-icon {
+    display: inline-block;
+    animation: rotate-anim 2s infinite ease-in-out;
+}
+
+@keyframes rotate-anim {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* Tự hiển thị banner khi phát hiện màn hình điện thoại đang ở chiều dọc */
+@media screen and (max-width: 900px) and (orientation: portrait) {
+    .rotate-hint { display: flex; }
+}
+
+/* Đảm bảo bảng không bị móp khi cuộn ngang */
+.periodic-table {
+    min-width: 1000px;
+}
     </style>
 </head>
 <body>
@@ -172,7 +209,11 @@
             </div>
         </div>
     </div>
-
+<!-- Thông báo nhắc xoay ngang màn hình -->
+<div class="rotate-hint">
+    <span class="rotate-icon">📱</span>
+    <span>Vui lòng <strong>xoay ngang màn hình</strong> để xem Bảng Tuần Hoàn tốt nhất.</span>
+</div>
     <script>
         const table = document.getElementById('table');
 
